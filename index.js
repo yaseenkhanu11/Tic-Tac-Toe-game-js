@@ -6,7 +6,6 @@ let msg = document.querySelector("#msg");
 
 let turn0 = true;
 
-// Corrected winPatterns with 0-based indexes
 let winPatterns = [
   [0, 1, 2],
   [3, 4, 5],
@@ -57,6 +56,25 @@ const showWinner = (winner) => {
   disabledBoxes();
 };
 
+const showDraw = () => {
+  msg.innerText = "🤝 Draw!";
+  msgContainer.classList.remove("hide");
+};
+
+const checkDraw = () => {
+  let filled = true;
+  for (let box of boxes) {
+    if (box.innerText === "") {
+      filled = false;
+      break;
+    }
+  }
+
+  if (filled) {
+    showDraw();
+  }
+};
+
 const checkWinner = () => {
   for (let pattern of winPatterns) {
     let pos1Val = boxes[pattern[0]].innerText;
@@ -66,9 +84,12 @@ const checkWinner = () => {
     if (pos1Val !== "" && pos2Val !== "" && pos3Val !== "") {
       if (pos1Val === pos2Val && pos2Val === pos3Val) {
         showWinner(pos1Val);
+        return; 
       }
     }
   }
+  
+  checkDraw();
 };
 
 newgameBtn.addEventListener("click", resetGame);
